@@ -4,4 +4,29 @@
         3.web socket 新的html5协议，开始用html进行握手协议,后来会对协议进行简化。
         4.udp协议。
 
+2.弹幕服务器:
+
+1.架构 1.0:
+                       [client]  ----- >[chat-server][client]
+                          |发送                         |转发
+                    [msg-server] [msg-server] [msg-server]
+                                      |
+                                  [push_server]     存在问题msg丢失。不好做合并发送，延迟发送,高峰速度限流等操作。对发送消息的用户，必须是登录整个后台的，所以又存在一个分布式session的问题， 没有办法在后端对单个用户进行限流,还是要分布式session的问题
+以前是前端认证登录md5连接msg。没有针对单个用户进行限流，单个用户利用netty4自带的low-water high-water进行限流，push_server 收到消息后是单线程单连接转发给各个msg服务器。所以带宽压力不大，但是略微有些延迟.push-server-ip 竟然配的是外网IP,这样流量都走的外网。而且慢，msg-server 连push-server 走内网下行压力会小。
+
+2.架构 2.0:
+                      [client]      合并多个同一room_id消息节省tcp包头(首先要根据room_id做缓存), 同时push-server可以N个msg一起给push-server.登录和PHP_SERVER用一个session_id,可以自己限流(高峰期大room降级,丢掉一些).更改json协议，改成abc#dd#ee#ff#
+                      [client]   ------> [php-server] ---------合并,延迟发送,限流,判断登录--------> [push-server] 
+                      [client]                |                                                         |                 
+                         |                    |                                                         |
+                         |                [chat-server]                                                 |
+                         |                    |                                                         |
+                         |                    |                                                         |
+                         |----------------->[msg-server] ————————————————————————————————---------------|                                  
+                                            [msg-server]     
+
+
+3.架构 3.0  
+           php-server -zookeeper get 到 push-server-ip>  push_server  不存在nginx单点的问题
+                                    nginx ->转发push-server 耦合性比较弱
 
