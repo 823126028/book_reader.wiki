@@ -37,3 +37,22 @@
 然后status返回的数据中，抽出最后10个来随机以保证，大主播开播抖动过大。然后session时间是1小时，超过1小时的close 然后重连。
 即使当人数达到 10000人 CPU的消耗 40% 也只有2G，load 不到0.3 
 
+4. zookeeper 的研究
+  1. 主从监控。 2, 名字服务器(类似DNS,名字服务器监控)。 3, 主从热备,负载均衡(互相竞争)。
+  zookeeper选主策略。 zookeeper 原子广播。  paxos watch的原则。  开源客户端zookclient. 馆长.session 桶管理。
+  2.paxos : 1 proposal 向各个receiver发送提案(p1,v1),等到所有accepter 回复。2.第二阶段进行确认。如果accepter 的提案被更高的 proposal提出了那么，提案被否决。 2.当proposal 向receiver的提出了更高的p，如果receiver 之前有这个提案的值了就用之前的。目的是更快的达成一致 而不是 完成自己。
+paxos 和  zookeeper 协议的共同点。 两阶段。 半数以上 可以防止脑裂。
+zookeeper 的应用，alibaba 的canal(主从热备)。kafka 负载均衡。dubbo 名字服务注册。
+quanmin的应用push-server的主从热备。
+
+5.redis热备的目的 主要还是防止数据量过大，重新恢复时间比较长。
+
+6.timsort 对 反序，和基本有序的数据处理 较原来的merge sort要快很多(5倍左右)。 binary-sort在里面用到(而且还是稳定排序)。
+
+7.跳表,快排(随机性较强的时候占优势)，堆排序,二分插排(较为有序的时候比较占优势),timsort(较为有序的时候比较占优势)
+
+
+
+
+
+
