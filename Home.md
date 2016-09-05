@@ -51,6 +51,7 @@ quanmin的应用push-server的主从热备。
 
 7.跳表,快排(随机性较强的时候占优势)，堆排序,二分插排(较为有序的时候比较占优势),timsort(较为有序的时候比较占优势)
 
+8.对status增加push_server的连接信息(防止push-server还未连上就对其进行发送消息) 以及上次 msg_server 的 timestamp , 防止msg_server 已经和断开连接chat_server的连接。如果 timestamp 过期则证明push_server 已经失效了（或主动清理）。前端进行过滤。
 
 
 
