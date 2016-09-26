@@ -69,7 +69,15 @@ quanmin的应用push-server的主从热备。
 10.惊群效应
     线程池中如果有任务进来使用signalall 会引发，所有的等待线程全部醒来。造成上下文切换过多。
 11.弹幕服务器最近出现的一个bug:
-   1. 由于status get_info 出现了遍历使用了非线程安全的集合，导致throw 消息被捕捉后，没有给客户端返回，这时候客户端没有设置超时处理导致领取错误，卡住
+   1. 由于status get_info 出现了遍历使用了非线程安全的集合，导致throw 消息被捕捉后，没有给客户端返回，这时候客户端没有设置超时处理导致领取错误，卡住。
+12. ssd 写要比读慢一个数量级，因为，1.ssd要擦除整个block快数据，2.ssd 用的是copy on write ,每写一次都是要复制的。
+
+1.zookeeper
+1.zookeeper 服务器列表，修改hostprider.(动态读)  2.客户端访问离自己最近的机器。继承修改hostprovider 
+2.zookeeper 的主从机制，zookeeper 有的需要对内容进行修改的时候 运用ACL做fencing
+3.zookeeper 可以用做信息推送器(语言包列表),可以做masterElection canal, YARN,负载均衡例如(KAFKA 的 zookeeper控制broken的写入，消费者对每个topic的分片进行负载均衡)。DUBBO 的 服务注册。
+4.分布式锁，分布式队列 关注自己的前一个，防止产生惊群效应。
+
 
 
 
