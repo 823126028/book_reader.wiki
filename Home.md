@@ -83,6 +83,8 @@ SSD 随机读 0.1ms，     硬盘 换道 5 找到数据 2 7ms 平均
 3.zookeeper 可以用做信息推送器(语言包列表),可以做masterElection canal, YARN,负载均衡例如(KAFKA 的 zookeeper控制broken的写入，消费者对每个topic的分片进行负载均衡)。DUBBO 的 服务注册。
 4.分布式锁，分布式队列 关注自己的前一个，防止产生惊群效应。
 5.zookeeper setData的时候可以 判断下VERSION 来做CAS 这样的事务型操作。
+6.zookeeper 的启动策略,snap + filetxtn,都是用zxid的版本号来初始化的,将filetxtn初始化放入commitlog的内存中，如果follower 在commitLog的 low 和 high之间那么将使用diff 模式进行恢复。如果大于那么将使用。。。。。。
+7 zookeeper 进行filextLog的时候会使用预分配防止过多的硬盘读写
 
 
 
