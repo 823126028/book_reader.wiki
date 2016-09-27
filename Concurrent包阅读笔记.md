@@ -6,9 +6,8 @@ NoneFairSync: 必须之前没有等待的线程,其他和fairsync 的 tryAccquir
 
 Lock:
 如果try失败了,尝试add node 进 无锁的queue。加进queue之前判断。检测之前的node。如果自己是头node，判断是否能获得锁。
-unlock
-尝试更改state,如果state 改成0，修改owner thread为null，并激活后一个node。
-该node被激活，尝试从queue中获得锁。
+unlock:
+尝试更改state,如果state 改成0，修改owner thread为null，并激活后一个node。该node被激活，尝试从queue中获得锁。
 
 ReentraintReadWriteLock:
 state,exclusive_thread
@@ -24,8 +23,14 @@ unLock, notify后面的所有的。让他们去争夺。
 
 Condition:
 如果是condition.await(),加进condition 的AbsQueue里，设置node的state为Conditional的，并释放持有的state释放锁,然后如果node在queue里就阻塞线程。
+condition.signal 将 node 从condition 的queue 里 transfer 到 lock 的 AbsQueue，等待获得锁，继续执行。
 
-condition.signal 将 node 从condition 的queue 里 transfer 到 lock 的 AbsQueue，等待获得锁，继续执行 
+
+CountDownLatch 源码
+
+await
+accquiredShared: 先尝试tryAccquire 改成了 state == 0 才能accquire。否则进去queure 执行sharedQueue的逻辑
+countDown执行doReleaseShared激活所有的queue里的node
 
 
 
