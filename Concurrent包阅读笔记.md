@@ -27,10 +27,31 @@ condition.signal 将 node 从condition 的queue 里 transfer 到 lock 的 AbsQue
 
 
 CountDownLatch 源码
-
 await
 accquiredShared: 先尝试tryAccquire 改成了 state == 0 才能accquire。否则进去queure 执行sharedQueue的逻辑
-countDown执行doReleaseShared激活所有的queue里的node
+countDown执行doReleaseShared激活所有的queue里的node。
+
+LinkedBlockingQueue 源码:
+count 是原子的，因为判断并没有用一个锁 , notFullCondition, notEmptyCondition;
+put的时候判断isFull,否则阻塞, putLock,锁的主要是尾部,put 进去之后通知notEmptyCondition激活。
+take的时候判断isEmpty,否则阻塞, takeLock 锁主要是头部,take 出来之后通知 notFullCondition激活。
+其他删除遍历都是在锁内部的。
+
+ArrayBlockingQueue 源码
+count 不是原子的,putIndex, takeIndex,是一个循环队列，共用一个锁。 put 和 take 几乎和上面一样。
+
+ConcurrentHashMap 源码
+Segment 分段。
+replace 加锁，
+add 加在队头，next为final。
+read 这样读可以是无锁的，因为这样只会影响头部。遍历和读的时候最多的是本次不一致
+remove 的时候做的是一个copy on write.
+数量小于指定的factor * size 会重新rehash.
+
+CopyOnWriteList
+当改变的时候先复制后set
+
+
 
 
 
