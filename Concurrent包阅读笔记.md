@@ -51,6 +51,10 @@ remove 的时候做的是一个copy on write.
 CopyOnWriteList
 当改变的时候先复制后set
 
+PriorityLinkedBlockingQueue 只是一个加了锁的堆排序而已
+
+
+
 
 
 
