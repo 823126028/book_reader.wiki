@@ -16,12 +16,14 @@
 ###redis 主线程流程
 * redis 单线程。
 * 基本代码流程:
+
   ```
     do_net_work();
     do_timer() 做一些定时任务，删除某些过期值。
     back_save()复制主线程页表，更改写入
 
   ```
+
 ### redis 奇淫巧计:
 ----
 * 在网络拥塞情况比较大的时候，可以通过redis pipeline来减少redis 网络延迟的影响。
