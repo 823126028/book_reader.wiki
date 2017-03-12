@@ -1,11 +1,11 @@
 ##NETTY 相关:
 
-1. 异步阻塞的缺点:多个连接最会使线程池被阻塞。 
+* 异步阻塞的缺点:多个连接最会使线程池被阻塞。 
 
-2. read，write byte的数目为0，证明对面的网速很慢，应该注册事件，下次再读或者写，在netty 4 中 增加了high_water 和 low_water设置，如果大于high_water isWritable false,当低于低水平线的时候，使得isWritable 为true.可以判断网速不好的连接使他们丢弃。
+* read，write byte的数目为0，证明对面的网速很慢，应该注册事件，下次再读或者写，在netty 4 中 增加了high_water 和 low_water设置，如果大于high_water isWritable false,当低于低水平线的时候，使得isWritable 为true.可以判断网速不好的连接使他们丢弃。
 
-3. web socket 新的html5协议，开始用html5进行握手协议，（客户端首先发送一个http协议带上websocket 请求标志和加密协议，并请求websokcet升级，服务端接受websocket升级 返回upgrade协议和加密字段）。
+* web socket 新的html5协议，开始用html5进行握手协议，（客户端首先发送一个http协议带上websocket 请求标志和加密协议，并请求websokcet升级，服务端接受websocket升级 返回upgrade协议和加密字段）。
 
-4. netty 客户端模式连接断开没必要关闭整个Executor 这个线程池。同样重启一个客户端没必要再启一个线程池。
+* netty 客户端模式连接断开没必要关闭整个Executor 这个线程池。同样重启一个客户端没必要再启一个线程池。
 
-5. netty 4 unRegister 包括了所有的连接断开:包括自己断开连接和主动断开连接。
+* netty 4 unRegister 包括了所有的连接断开:包括自己断开连接和主动断开连接。
