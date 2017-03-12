@@ -6,6 +6,15 @@
 * redis back log 调大防止出现不断重同步问题。（同步dump文件的同时,还在更新这时候操作会记录在back log中）
 * redis 主从同步是根据run id(不同机器)和 tranx id(不同的version)，这样当主机换的时候，所有从机都要重新同步。
 
+###redis connection 的计算。
+connection_num = QPS * 访问redis的次数 * redis平均访问时间 / 1s.
+
+```
+   1000(qps) * 5 (单次接口调用redis访问次数) * 20ms(redis平均访问时间) = 100 (连接数设置为100)
+```
+ 
+redis connection 不够的时候，线程池可能会报，can't get resource
+
 ###redis 结构:
 * sds:动态String，（可用大小，编码类型，byte[] 数组）。
 * hashmap rehash的时候，是每次移动一个槽位，读先读其中一个，写两边都写。
