@@ -26,6 +26,7 @@
 ----
 * 在网络拥塞情况比较大的时候，可以通过redis pipeline来减少redis 网络延迟的影响。
 * redis watch 用来作为redis transactions。
+* redis AOF 在磁盘写满的情况下就不能提供写服务了。
 
 ### redis 阻塞操作
 * 单台redis的性能瓶颈大多是网卡，可以看下ping的时延，来判断网卡是否打满。单个key值的时候及时是一致性hash也没有办法解决，因为单个key都打在了同一台机器，这个时候可以考虑，同时写入多个key。
