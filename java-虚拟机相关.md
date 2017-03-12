@@ -8,7 +8,7 @@
 Map<Long,A> map = new HashMap<Long,A>
 map.put(1,new A());
 map.get(1) 是为null的
-``
+```
 
 ##java 内存模型
 * 同一个线程内先行先发生。
