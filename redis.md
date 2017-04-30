@@ -1,4 +1,4 @@
-###redis 高可用方案:
+### redis 高可用方案:
 ----
 * redis setinel。
 * redis 一致性hash方案。
@@ -6,7 +6,7 @@
 * redis back log 调大防止出现不断重同步问题。（同步dump文件的同时,还在更新这时候操作会记录在back log中）
 * redis 主从同步是根据run id(不同机器)和 tranx id(不同的version)，这样当主机换的时候，所有从机都要重新同步。
 
-###redis connection 的计算。
+### redis connection 的计算。
 connection_num = QPS * 访问redis的次数 * redis平均访问时间 / 1s.
 
 ```
@@ -15,7 +15,7 @@ connection_num = QPS * 访问redis的次数 * redis平均访问时间 / 1s.
  
 redis connection 不够的时候，线程池可能会报，can't get resource
 
-###redis 结构:
+### redis 结构:
 * sds:动态String，（可用大小，编码类型，byte[] 数组）。
 * hashmap rehash的时候，是每次移动一个槽位，读先读其中一个，写两边都写。
 * expire 是记录在另一个结构的kv map。惰性删除 + 随机删除。
@@ -23,7 +23,7 @@ redis connection 不够的时候，线程池可能会报，can't get resource
 * 在一些情况下可以用crc key 来做bloom filter,同样可以用bit 和 setRange来节省空间。
 * zset是二分插排的列表。
 
-###redis 主线程流程
+### redis 主线程流程
 * redis 单线程。
 * 基本代码流程:
 
