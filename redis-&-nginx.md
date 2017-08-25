@@ -1,3 +1,5 @@
+## Redis
+
 ### redis 高可用方案:
 ----
 * redis setinel。
@@ -46,3 +48,14 @@ redis connection 不够的时候，线程池可能会报，can't get resource
 * redis 时延处理文档。http://www.cnblogs.com/me115/p/5032177.html
 * redis bgsave流程  ==== 复制页表,cow(有改动 复制页表4K)====dump到内存
 * Redis 服务设置了 appendfsync everysec, 主进程每秒钟便会调用 fsync(), 要求内核将数据”确实”写到存储硬件里. 但由于子进程同时也在写硬盘, 从而导致主进程 fsync()/write() 操作被阻塞, 最终导致 Redis 主进程阻塞了.解决方法便是设置 no-appendfsync-on-rewrite yes, 在子进程处理和写硬盘时, 主进程不调用 fsync() 操作. 注意, 即使进程不调用 fsync(), 系统内核也会根据自己的算法在适当的时机将数据写到硬盘(Linux 默认最长不超过 30 秒).
+* 在某些低版本的redis上，数据是lazy_free的 exists 操作会清除数据，这时候会导致一定延时。
+
+### nginx
+1. proxy: 反向代理
+2. backend:负载均衡。
+3. rewrite 地址重写，内部重定向。
+4. 结合lua 进行一些限流操作(openresty)。
+5. 带有白名单和黑名单限流等功能内部。
+
+
+
