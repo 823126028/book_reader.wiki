@@ -51,11 +51,21 @@ redis connection 不够的时候，线程池可能会报，can't get resource
 * 在某些低版本的redis上，数据是lazy_free的 exists 操作会清除数据，这时候会导致一定延时。
 
 # nginx
+
+## 主要功能:
 1. proxy: 反向代理
 2. backend:负载均衡。
 3. rewrite 地址重写，内部重定向。
 4. 结合lua 进行一些限流操作(openresty)。
 5. 带有白名单和黑名单限流等功能内部。
+
+## server_name:
+可以根据域名对location 进行匹配。
+
+## location 规则：
+= 完全等于
+~ 可以正则
+
 
 
 
