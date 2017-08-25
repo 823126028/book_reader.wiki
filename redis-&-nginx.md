@@ -56,15 +56,16 @@ redis connection 不够的时候，线程池可能会报，can't get resource
 1. proxy: 反向代理
 2. backend:负载均衡。
 3. rewrite 地址重写，内部重定向。
-4. 结合lua 进行一些限流操作(openresty)。
+4. 结合lua 进行一些限流操作(openresty)。 content_by_lua, init_by_lua等
 5. 带有白名单和黑名单限流等功能内部。
 
-## server_name:
-可以根据域名对location 进行匹配。
+## server_name 
+可以根据域名对 server 进行匹配（多域名转发） ,server_name 可以正则匹配。
 
 ## location 规则：
-= 完全等于
-~ 可以正则
+location 则是根据uri 进行转发
+1. = 完全等于
+2. ~ 可以正则
 
 
 
