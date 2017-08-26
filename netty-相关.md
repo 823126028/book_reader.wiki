@@ -1,3 +1,4 @@
+## netty IO 相关。
 
 * 异步阻塞的缺点:多个连接最会使线程池被阻塞。 
 
@@ -8,3 +9,6 @@
 * netty 客户端模式连接断开没必要关闭整个Executor 这个线程池。同样重启一个客户端没必要再启一个线程池。
 
 * netty 4 unRegister 包括了所有的连接断开:包括自己断开连接和主动断开连接。
+
+## netty 的自带工具
+- o.netty.util.HashedWheelTimer 时间轮算法。
