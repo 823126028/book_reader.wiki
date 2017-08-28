@@ -1,4 +1,5 @@
-zookeeper 的研究
+#　zookeeper的功能
+
 1 名字服务器(类似DNS,名字服务器监控)。 
 2 alibaba 的 canal(主从热备)   YARN。
 3 负载均衡例如(KAFKA 的 zookeeper控制broken的写入，消费者对每个topic的分片进行负载均衡)
@@ -8,14 +9,14 @@ zookeeper 的研究
 7.quanmin的应用push-server的双主选择。 
 8.quanmin 任务分发处理系统(负载均衡,进度通知)
 
-zookeeper流程解读 :
-client 
-sendThread，如果状态不为sync就会不断进行重连。
-eventThread 负责处理EVENT 数据。
-packet 基本数据 执行命令后 packet.wait.等待pending数据返回才能继续执行。
-outgoing  发送队列。
-pending 等待数队列。
-setWatcher 将watcher放入本地的HashMap中。
+# zookeeper流程解读 :
+1. client 
+2. sendThread，如果状态不为sync就会不断进行重连。
+3. eventThread 负责处理EVENT 数据。
+4. packet 基本数据 执行命令后 packet.wait.等待pending数据返回才能继续执行。
+5. outgoing  发送队列。
+6. pending 等待数队列。
+7. setWatcher 将watcher放入本地的HashMap中。
 
 zookeeperMain:
 loadDB:先搜寻snapshot_zxid 校验算法通过,然后寻filetxnt数据找记录的log中寻找zxid 小的第一列数据(校验通过)然后恢复数据。将filetxtn初始化放入commitlog的内存中，如果follower 在commitLog的 low 和 high之间那么将使用diff 模式进行恢复。如果大于那么将使用tunc + diff,如果全量复制使用snap 模式,进行filextLog的时候会使用预分配防止过多的硬盘读写。
