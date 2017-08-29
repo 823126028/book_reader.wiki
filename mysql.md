@@ -33,14 +33,20 @@
 
 - spring transaction 实际是一个切面方式实现的注解方法。 
 
-##索引
+## 索引
 - 建索引的另一个好处，innodb 的行锁必须加在索引上,如果不加索引会锁表
 
 
-##性能分析操作:
+## 性能分析操作:
 
  show status like '%innodb row lock%'; wait avg
  设置 innodb monitor 看锁竞争
  show innodb status 看锁的问题(死锁信息)
 对比慢查询数量show slow queries,uptime 开启时间
+
+## mysql limit 优化方法。
+分页方法: offset 5000, limit 5000的方法。
+select id from table where condition limit 5000; 获得上面的last_id。
+select id from table where condition and id > last_id limit 5000;
+
 
