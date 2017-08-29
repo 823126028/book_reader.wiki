@@ -18,7 +18,6 @@ Hytrix 功能
 ##　XSS 漏洞: (cross site scripting) 跨站脚本攻击, 在网站中嵌入js 脚本，执行代码。
 防范 转义字符，html转义:
 
-----
 
 ```
 " --> &#34;
