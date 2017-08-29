@@ -7,9 +7,36 @@
 5. 信号量。
 6. nginx 内部限流，如tegine的 tmd模块。
 
+# 降级:
+Hytrix 功能
+
+# 网络安全:
+##　XSS 漏洞: (cross site scripting) 跨站脚本攻击, 在网站中嵌入js 脚本，执行代码。
+防范 转义字符，html转义:
+
+```
+" --> &#34;
+# --> &#35;
+$ --> &#36;
+& --> &#38;
+' --> &#39;
+( --> &#40;
+) --> &#41;
+; --> &#59;
+< --> &#60;
+> --> &#62
+```
+
+## csrf 验证 (cross site request forgery 跨站伪造请求)
+### 增加refer头验证,
+### 登陆的时候传回token。在post中增加请求。
+
+
+# 常见HTTP 头:
 
 # x-forwarded-for 头:
 1. 负载均衡设备会把经过的ip塞到这个头里，第一个是client IP,后面都是proxy ip
+# http origin: 
 
 # 常见 HTTP 错误码:
 ****
