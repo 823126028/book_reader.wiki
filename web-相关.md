@@ -43,11 +43,11 @@ $ --> &#36;
 
 # 常见HTTP 头:
 
-# x-forwarded-for 头:
+## x-forwarded-for 头:
 1. 负载均衡设备会把经过的ip塞到这个头里，第一个是client IP,后面都是proxy ip
-# http origin: 
+2. http origin: 用来判断网站来源。(可以用这个来判断跨域)
 
-# 常见 HTTP 错误码:
+## 常见 HTTP 错误码:
 ****
 ### 499 客户端主动断开连接
 当中间层用的是可重用socket时，中间层重启，服务端会大量曝出499错误。
