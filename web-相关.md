@@ -28,8 +28,8 @@ $ --> &#36;
 ```
 
 ## csrf 验证 (cross site request forgery 跨站伪造请求)
-### 增加refer头验证,
-### 登陆的时候传回token。在post中增加请求。
+- 增加refer头验证。
+- 登陆的时候传回token。在post中增加请求。
 
 
 # 常见HTTP 头:
