@@ -661,6 +661,15 @@ class EventThread extends ZooKeeperThread {
 
 3. (diamond 在各种情况下都能有最低降级策略),zookeeper 选不出主基本不能提供服务。
 
+# ZK 启动
+
+##zookeeper 单机数据库启动:
+- zookeeper DB 文件分为: snapshot 文件 和 增量日志文件。snapshot 文件的文件名是以tran_id组成的。
+- loadDB过程:搜寻最大的snapshot_id，并且crc校验字符是否完成。然后搜取对应的增量文件对应最大小于snapshot_id的记录id，来恢复数据。
+- 同步过程: 初始化DB的时候，将snapshot 数据放入 commitLog 内存,commit Log 参数,low_index,high_index。如果在low和high之前的从机的同步应该使用diff方式。如果不在这之间的就要使用全量复制。
+
+
+
 
 
 
