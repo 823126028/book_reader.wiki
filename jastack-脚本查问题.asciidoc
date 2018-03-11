@@ -1,0 +1,16 @@
+#!/bin/bash
+
+
+iteration=100
+interval=2
+pid="$1"
+
+for (( i=1; i<=$iteration; i++ )); do
+    echo "================Begin iteration ${i}====================="
+     jstack $pid > jstack.${i}.txt
+    echo "================End iteration ${i}====================="
+    if [ $i -lt $iteration ]; then
+       echo "Sleeping $interval seconds..."
+       sleep $interval;
+    fi
+done
