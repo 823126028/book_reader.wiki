@@ -6,7 +6,7 @@
 
 ## spring 容器原理。
 
-### IOC 
+### IOC & AOP
 ---
 1. 如果是 XmlClassPath 获取 xml里定义的bean。
 2. 主要流程在 refresh:
@@ -23,7 +23,9 @@
    - 3.5  执行 afterProperties()
 
 # AOP
-4. aop的其他方式:  autoProxyCreator 生成默认的proxy。
+1. autoProxyCreator 生成默认的proxy。
+2. ByNameProxyCreator 生成proxy
+
 
 
 
