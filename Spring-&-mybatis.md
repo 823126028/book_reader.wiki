@@ -8,13 +8,12 @@
 
 ### IOC 
 ---
+1. 如果是XmlClassPath 获取 xml里定义的bean。
+2. 主要流程在 refresh:
+   2.1. key point:  invokeBeanFactroyPostProcessor 调用 各个processor 处理。
+      - 2.1.1 org.springframework.context.annotation.ConfigurationClassPostProcessor 处理进行注解扫包(Component, Service)
+      - 2.1.2 org.mybatis.spring.mapper.MapperScannerConfigurer 进行扫描mybatis 包。
 
-主要流程在 refresh:
-key point:
-1. invokeBeanFactroyPostProcessor 调用 各个processor 处理。
-
-1. org.springframework.context.annotation.ConfigurationClassPostProcessor
-2. 
 
 ### BeanFactoryPostProccessor:
 
