@@ -23,7 +23,8 @@ redis connection 不够的时候，线程池可能会报，can't get resource
 * expire 是记录在另一个结构的kv map。惰性删除 + 随机删除。
 * zipmap, ziplist 在大小不大的情况下使用（时间复杂度换空间复杂度）。
 * 在一些情况下可以用crc key 来做bloom filter,同样可以用bit 和 setRange来节省空间。
-* zset是二分插排的列表。
+* zset是二分插排的列表。当zset的被remove空的时候这个key 也不存在了。 如果zset add的时候判断是否为空，否则会使得expire的数据只剩下刚添加进去的数据
+
 
 ### redis 主线程流程
 * redis 单线程。
