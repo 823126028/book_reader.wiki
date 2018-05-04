@@ -1,8 +1,14 @@
-# jstack 脚本查问题
+# rt飙升, 但是外部调用不多。
+1. 考虑gc stw。
+2. 外部依赖时延变长。
+
+# qps 怎么都上不来， 线程数放大 也上不来。load 也不高 考虑内部有所
+
+
+# jstack 脚本查问题,greys 看时间。
 
 ```
 #!/bin/bash
-
 
 iteration=100
 interval=2
