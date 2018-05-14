@@ -27,6 +27,11 @@
 1. autoProxyCreator 生成默认的proxy。
 2. ByNameProxyCreator 生成proxy
 
+# Bean和Required
+1. 利用@Bean 和 autowired required fase 实现动态化。
+
+
+
 
 
 
