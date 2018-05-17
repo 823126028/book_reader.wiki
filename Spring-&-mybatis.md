@@ -10,11 +10,11 @@
 ---
 1. 如果是 XmlClassPath 获取 xml里定义的bean。
 2. 主要流程在 refresh:
-   2.1. key point:  invokeBeanFactroyPostProcessor 调用 各个processor 处理,
+   * 2.1.key point invokeBeanFactroyPostProcessor 调用 各个processor 处理。
       - 2.1.1 org.springframework.context.annotation.ConfigurationClassPostProcessor 处理进行注解扫包(Component, Service)。
       - 2.1.2 org.mybatis.spring.mapper.MapperScannerConfigurer 进行扫描 mybatis 包。
       - 2.1.3 org.springframework.beans.factory.config.PropertyPlaceholderConfigurer 读取配置文件properties的。
-      - 2.1.4 org.springframework.beans.factory.config.CustomEditorConfigurer 自定义类型转换， autowired的时候可以转换
+      - 2.1.4 org.springframework.beans.factory.config.CustomEditorConfigurer 自定义类型转换， autowired的时候可以转换。
 
 3. 实例化所有的BeanDefinetionMap里的实例。
    - 3.1. PostBeanProcessor before instante：首先看下该实例是否有aop的切面。( 第一次调用初始化其中的所有切面，通过扫描aop )，如果有aop切面，生成instance。
