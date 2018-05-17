@@ -18,6 +18,9 @@
 
 ### channelHandler（ChannelInboundHandler ， ChannelOutboundHandler ）:
    DefaultEventExecutorGroup，可以解放io线程
+
+### dispatchEvent:
+当收到read 信息的时候开始dispatch Event
     
 
 
