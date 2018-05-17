@@ -19,8 +19,8 @@
 3. 实例化所有的BeanDefinetionMap里的实例。
    - 3.1. PostBeanProcessor before instante：首先看下该实例是否有aop的切面。( 第一次调用初始化其中的所有切面，通过扫描aop )，如果有aop切面，生成instance。
    - 3.2. 调用各种aware 操作。
-   - 3.3  调用postConstruct。
-   - 3.4  apply properties： 调用 beanPostProcessor,扫描autowired等，调用getBean。 如果还没有生成 获取 getEarlyRefrence。
+   - 3.3  调用 postConstruct。
+   - 3.4  apply properties： 调用 beanPostProcessor,扫描autowired等，调用getBean,根据上面的customEditor替换bean,如果还没有生成 获取getEarlyRefrence()。
    - 3.5  执行 afterProperties()
 
 # AOP
@@ -28,7 +28,7 @@
 2. ByNameProxyCreator 生成proxy
 
 # Bean和Required
-1. 利用@Bean 和 autowired required fase 实现动态化。
+1. 利用@Bean 和 @Autowired(Required=false) 实现动态化。
 
 
 
