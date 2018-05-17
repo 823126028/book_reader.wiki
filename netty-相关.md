@@ -9,6 +9,15 @@
 
 ### ClientBoostrap
   * 一个eventLoop
+
+### EventLoop
+  * 每个eventLoop带一个selector，selector的作用是根据 interestKey,搜索出符合标准的channel。
+
+### channelPipeLine
+ * channelPipeline 执行事件下发的流程。
+
+### channelHandler（ChannelInboundHandler ， ChannelOutboundHandler ）:
+   DefaultEventExecutorGroup，可以解放io线程
     
 
 
