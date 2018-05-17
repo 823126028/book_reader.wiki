@@ -1,3 +1,17 @@
+## netty 重要组成结构
+
+### Boostrap:
+### serverBoostrap 
+  * option 设置自身port的端口一些网络参数。 backLog, TCP_NODELAY, ADDR_REUSE, BUF_SIZE 。
+  * childOption 设置childOption
+  * childHandler  ChannelInitializer() 属于channal hanler，初始。register 事件进行触发register。 register 生成根据注册的channel handler重新添加生成channelHandler 并且根据 channelContext中获取pipleLine 移除自己。
+  * 两个eventLoopGroup ，每个eventLoop 里注册了一批channel,通过selector.selectKeys 获取 就绪的事件进行处理。bossGroup处理的是accept事件
+
+### ClientBoostrap
+  * 一个eventLoop
+    
+
+
 ## netty IO 相关。
 
 * 异步阻塞的缺点:多个连接最会使线程池被阻塞。 
