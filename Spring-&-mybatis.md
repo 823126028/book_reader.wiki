@@ -1,4 +1,4 @@
-## spring mybatis读取流程:
+## XML Mybatis 配置:
 1. DataSource 初始化。
 2. SpringSessionFactoryBean 初始化，读取mybatis xml 文件，生成mapperFactoryBean。
 3. MapperScan 类 读取指定包下面的mapper类，根据动态代理生成指定的mapper。实际调用的sqlSession invoke的代码。
