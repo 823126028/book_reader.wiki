@@ -1,10 +1,25 @@
-## netty 重要组成结构
+### 网络编程
+
+### 网络参数调整
+
+> * net.ipv4.tcp_tw_reuse = 1:  表示开启重用,允许将TIME-WAIT sockets重新用于新的TCP连接，默认为0，表示关闭。
+> * net.ipv4.tcp_tw_recycle = 0  表示开启TCP连接中TIME-WAIT sockets的快速回收，默认为0，表示关闭。
+> * net.ipv4.tcp_syncookies= 1 主要是防止tcp sync攻击,在不开启的情况下，默认tcp三次握手第一次会发起sync请求是会分配空间的，加入synccookies时，只有在三次握手验证结束第三次的时候才会分配空间(根据cookie校验)。
 
 ### EPOLL：
   * 用红黑树作为事件存储器，注册到网络中断上(红黑树主要是为了查询快)
   * List callback 接受所有中断后的事件。
   * epoll wait 底层等待事件
 
+
+### EPOLL：
+  * 用红黑树作为事件存储器，注册到网络中断上(红黑树主要是为了查询快)
+  * List callback 接受所有中断后的事件。
+  * epoll wait 底层等待事件
+
+
+
+## netty 重要组成结构
 ### Boostrap:
 ### serverBoostrap 
   * option 设置自身port的端口一些网络参数。 backLog, TCP_NODELAY, ADDR_REUSE, BUF_SIZE 。
