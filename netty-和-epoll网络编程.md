@@ -1,5 +1,10 @@
 ## netty 重要组成结构
 
+### EPOLL：
+  * 用红黑树作为事件存储器，注册到网络中断上(红黑树主要是为了查询快)
+  * List callback 接受所有中断后的事件。
+  * epoll wait 底层等待事件
+
 ### Boostrap:
 ### serverBoostrap 
   * option 设置自身port的端口一些网络参数。 backLog, TCP_NODELAY, ADDR_REUSE, BUF_SIZE 。
@@ -8,7 +13,7 @@
   * 两个eventLoopGroup ，每个eventLoop 里注册了一批channel,通过selector.selectKeys 获取 就绪的事件进行处理。bossGroup处理的是accept事件
 
 ### ClientBoostrap
-  * 一个eventLoop
+  * 一个 eventLoop
 
 ### EventLoop
   * 每个eventLoop带一个selector，selector的作用是根据 interestKey,搜索出符合标准的channel。
@@ -21,9 +26,7 @@
 
 ### dispatchEvent:
 当收到read 信息的时候开始dispatch Event
-    
-
-
+   
 ## netty IO 相关。
 
 * 异步阻塞的缺点:多个连接最会使线程池被阻塞。 
