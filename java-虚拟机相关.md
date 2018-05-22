@@ -13,10 +13,10 @@ map.get(1) 是为null的
 ## java 内存模型
 * 同一个线程内先行先发生。
 * java 虚拟机原语:load read(载入), store,write(保存), use, assing
-  1.load 和 read 严格先后顺序
-  2.store 和 write 严格先后顺序
-  3.syncronized lock 会清空工作内存所有数据从主内存中获取, unlock 所有工作内存数据刷到主内存。
-  4.volatile 语义，可见性和内存屏障严格防止指令重排序。(规则 use 前一个命令必须是read(数据从内存中获取最新的)  assgin之后必须是write 赋值之后必须同步回主内存， 数据A 的 load，read 必须先于 数据B 的load,read . 数据A 的store,write 先于数据B 的store,write)
+  1. load 和 read 严格先后顺序
+  2. store 和 write 严格先后顺序
+  3. syncronized lock 会清空工作内存所有数据从主内存中获取, unlock 所有工作内存数据刷到主内存。
+  4. volatile 语义，可见性和内存屏障严格防止指令重排序。(规则 use 前一个命令必须是read(数据从内存中获取最新的)  assgin之后必须是write 赋值之后必须同步回主内存， 数据A 的 load，read 必须先于 数据B 的load,read . 数据A 的store,write 先于数据B 的store,write)
 
 ## 锁
 锁的影响: 锁计数器，挂起，唤醒比较耗时，所以之后有了智能自旋锁，自旋锁在多CPU的情况下有优势，但是如果占有时间很长，自旋锁会一直占着CPU.
