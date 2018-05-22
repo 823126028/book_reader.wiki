@@ -39,10 +39,12 @@
 
 ## 性能分析操作:
 
+···
  show status like '%innodb row lock%'; wait avg
  设置 innodb monitor 看锁竞争
  show innodb status 看锁的问题(死锁信息)
-对比慢查询数量show slow queries,uptime 开启时间
+ 对比慢查询数量show slow queries,uptime 开启时间
+···
 
 ## mysql limit 优化方法。
 分页方法: offset 5000, limit 5000的方法。
