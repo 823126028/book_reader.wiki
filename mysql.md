@@ -54,4 +54,4 @@ select id from table where condition limit 5000; 获得上面的last_id。
 select id from table where condition and id > last_id limit 5000;
 ```
 
-###  replace into  insert into （如果有唯一索引直接替换）。
+###  replace into  insert into （如果有唯一索引直接替换）
