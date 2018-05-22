@@ -1,4 +1,4 @@
-##  replace into  insert into （如果有唯一索引直接替换）。
+###  replace into  insert into （如果有唯一索引直接替换）。
 
 ## mysql 主从复制:
 
