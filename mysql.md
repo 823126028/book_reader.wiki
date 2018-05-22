@@ -47,9 +47,10 @@
 ···
 
 ## mysql limit 优化方法。
+···
 分页方法: offset 5000, limit 5000的方法。
 select id from table where condition limit 5000; 获得上面的last_id。
 select id from table where condition and id > last_id limit 5000;
-
+···
 
 ###  replace into  insert into （如果有唯一索引直接替换）。
