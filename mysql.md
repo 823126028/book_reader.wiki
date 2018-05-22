@@ -1,3 +1,5 @@
+##  replace into  insert into （如果有唯一索引直接替换）。
+
 ## mysql 主从复制:
 
 - 主从复制可能有延迟问题，update 主库，立刻select 从库要考虑这种问题。
