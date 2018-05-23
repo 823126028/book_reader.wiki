@@ -39,11 +39,10 @@ done
                 maxThreads="100"
                 minSpareThreads="50"
                 maxSpareThreads="100"/>
+
 ```
 
 控制 maxThreads，和 acceptCount来限制同时发生的并发访问，减少线程切换
-
-----
 
 
 ### Spring MVC 性能问题
