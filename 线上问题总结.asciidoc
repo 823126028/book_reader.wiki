@@ -51,6 +51,7 @@ done
 > srping mvc 在使用@pathVariable 实现动态传送参数的时候会出现性能问题，原因就是各种匹配规则和额外的CPU运算，在去掉@pathVariable 性能会得以提升。
 
 ```java
+
 RESTful：
 
 @RequestMapping(path = "/list/cityId/{cityId}", method = RequestMethod.GET)
@@ -64,6 +65,7 @@ public String getJsonByCityId(@PathVariable Integer cityId)
 @ResponseBody
 public String getJsonByCityId(@RequestParam Integer cityId)
 客户端请求： GET /list/cityId?cityId=1
+
 ```
 
 并发量为200 ＊测试在同一台机器上进行，执行业务逻辑相同，仅接口不同。 ＊为了证明的确是SpringMVC造成的问题，我们使用了最简单的业务逻辑，直接返回字符串。
