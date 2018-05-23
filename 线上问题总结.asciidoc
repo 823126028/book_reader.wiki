@@ -48,3 +48,10 @@ done
 ### Spring MVC 性能问题
 
 > srping mvc 在使用@pathVariable 实现动态传送参数的时候会出现性能问题，原因就是各种匹配规则和额外的CPU运算，在去掉@pathVariable 性能增强。
+
+
+### GC 故障。
+1. full gc原因，经常出现 premotion fail，引起full gc。增大old 区。
+2. 频繁出现ygc，ygc时间特别长，mark时间特别长，主要是因为卡表记录过多，如果map中的young 和 持久代数据经常交互。会导致ygc mark的时间长。
+3. Y区提早晋升导致old 区增长过快。
+
