@@ -12,13 +12,6 @@
   * epoll wait 底层等待事件
 
 
-### EPOLL：
-  * 用红黑树作为事件存储器，注册到网络中断上(红黑树主要是为了查询快)
-  * List callback 接受所有中断后的事件。
-  * epoll wait 底层等待事件
-
-
-
 ## netty 重要组成结构
 ### Boostrap:
 ### serverBoostrap 
