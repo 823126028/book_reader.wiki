@@ -27,6 +27,7 @@ done
 ```
 
 ### Tomcat 性能调优
+
 ```java
 <Connectorport="7001" protocol="HTTP/1.1" connectionTimeout="15000"redirectPort="8443" maxParameterCount="1000" maxThreads="100"maxPostSize="2097152" acceptCount="8000"useBodyEncodingForURI="true" />
 
@@ -39,9 +40,11 @@ done
                 minSpareThreads="50"
                 maxSpareThreads="100"/>
 ```
+
 控制 maxThreads，和 acceptCount来限制同时发生的并发访问，减少线程切换
 
 ----
+
 
 ### Spring MVC 性能问题
 
@@ -62,6 +65,7 @@ public String getJsonByCityId(@PathVariable Integer cityId)
 public String getJsonByCityId(@RequestParam Integer cityId)
 客户端请求： GET /list/cityId?cityId=1
 ```
+
 并发量为200 ＊测试在同一台机器上进行，执行业务逻辑相同，仅接口不同。 ＊为了证明的确是SpringMVC造成的问题，我们使用了最简单的业务逻辑，直接返回字符串。
 由结果可见，非RESTful接口的性能是RESTful接口的两倍，且请求的最大响应时间是35毫秒，有99%的请求在20毫秒内完成。相比之下，RESTful接口的最大响应时间是436毫秒。
 如果系统是一个对并发性能要求极高的系统，且被多个上层业务系统所依赖，所有请求需在50ms内返回，若超时则会引起上层系统的read timeout，进而导致502。所以需要对这一情况进行优化。
