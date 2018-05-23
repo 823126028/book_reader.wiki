@@ -25,3 +25,58 @@ for (( i=1; i<=$iteration; i++ )); do
     fi
 done
 ```
+
+### Tomcat 性能调优
+```java
+<Connectorport="7001" protocol="HTTP/1.1" connectionTimeout="15000"redirectPort="8443" maxParameterCount="1000" maxThreads="100"maxPostSize="2097152" acceptCount="8000"useBodyEncodingForURI="true" />
+
+<!--A "Connector" using the shared thread pool-->
+<Connectorexecutor="tomcatThreadPool"
+               port="7001"protocol="HTTP/1.1"
+               connectionTimeout="20000"
+               redirectPort="8443"
+                maxThreads="100"
+                minSpareThreads="50"
+                maxSpareThreads="100"/>
+```
+控制 maxThreads，和 acceptCount来限制同时发生的并发访问，减少线程切换
+
+----
+### Spring MVC 性能问题
+> srping mvc 在使用@pathVariable 实现动态传送参数的时候会出现性能问题，原因就是各种匹配规则和额外的CPU运算，在去掉@pathVariable 性能会得以提升。
+
+```java
+RESTful：
+
+@RequestMapping(path = "/list/cityId/{cityId}", method = RequestMethod.GET)
+@ResponseBody
+public String getJsonByCityId(@PathVariable Integer cityId)
+客户端请求： GET /list/cityId/1
+
+非RESTful：
+
+@RequestMapping(path = "/list/cityId", method = RequestMethod.GET)
+@ResponseBody
+public String getJsonByCityId(@RequestParam Integer cityId)
+客户端请求： GET /list/cityId?cityId=1
+```
+并发量为200 ＊测试在同一台机器上进行，执行业务逻辑相同，仅接口不同。 ＊为了证明的确是SpringMVC造成的问题，我们使用了最简单的业务逻辑，直接返回字符串。
+由结果可见，非RESTful接口的性能是RESTful接口的两倍，且请求的最大响应时间是35毫秒，有99%的请求在20毫秒内完成。相比之下，RESTful接口的最大响应时间是436毫秒。
+如果系统是一个对并发性能要求极高的系统，且被多个上层业务系统所依赖，所有请求需在50ms内返回，若超时则会引起上层系统的read timeout，进而导致502。所以需要对这一情况进行优化。
+性能差异: [SpringMVC RESTful 性能优化](http://www.cnblogs.com/ucos/articles/5542012.html) 
+
+
+## Log相关的性能问题 ##
+-----
+
+### Log 导致内存gc问题
+
+**频繁打过大的log会使得 full gc变得频繁** ,log.info("a" + "b") .本质上会是StringBuffer. print出来的时候toString会生成两个对象。处产生很多多余的char对象。
+
+
+----
+### Log 4j 打log会出现锁冲突
+**log 4j 在打同一个文件的log的时候会加上appender锁**，解决方案：
+
+- 多分出几个文件。
+- 使文件输出变为异步输出,增加输出缓冲的buffer.
