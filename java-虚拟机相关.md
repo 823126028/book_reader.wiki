@@ -1,14 +1,9 @@
-## 虚拟机载入类的过程:
-虚拟机载入包括 加载，准备，链接，初始化 几步操作，初始化会先初始化父类静态数据，在初始化中是线程安全的。
+## java 虚拟机
 
-## int 和 Long型发生过的错误
-* == 号不会自动装箱
-* int 型是不能与Long型互相等于的,例如集合
-```
-Map<Long,A> map = new HashMap<Long,A>
-map.put(1,new A());
-map.get(1) 是为null的
-```
+* cms  并发标记清除 http://book.51cto.com/art/201703/534966.htm
+* 默认 parallel GC 速度最快
+
+
 
 ## java 内存模型
 * 同一个线程内先行先发生。
