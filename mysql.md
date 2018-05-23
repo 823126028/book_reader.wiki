@@ -34,7 +34,8 @@
 - spring transaction 实际是一个切面方式实现的注解方法。 
 
 ## 索引
-- 建索引的另一个好处，innodb 的行锁必须加在索引上,如果不加索引会锁表
+- 建索引的另一个好处，搜索不加索引的行，会出现锁表情况
+- https://blog.csdn.net/libo222/article/details/52459644
 
 
 ## 性能分析操作:
