@@ -3,8 +3,6 @@
 * cms  并发标记清除 http://book.51cto.com/art/201703/534966.htm
 * 默认 parallel GC 速度最快
 
-
-
 ## java 内存模型
 * 同一个线程内先行先发生。
 * java 虚拟机原语:load read(载入), store,write(保存), use, assing
