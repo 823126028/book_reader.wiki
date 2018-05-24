@@ -14,11 +14,8 @@
   4. volatile 语义，可见性和内存屏障严格防止指令重排序。(规则 use 前一个命令必须是read(数据从内存中获取最新的)  assgin之后必须是write 赋值之后必须同步回主内存， 数据A 的 load，read 必须先于 数据B 的load,read . 数据A 的store,write 先于数据B 的store,write)
 
 ## 锁
-### 偏向锁： mark word 里面记录线程id，epoch等，如果是当前线程cas比较后，获取锁。自旋等待到安全点，膨胀成轻量级锁。
-### 当前栈帧分配锁指针，锁对象中的mark word cas 成该指针。
-### 重量级锁: try lock 自旋后，阻塞挂起
+* 偏向锁： mark word 里面记录线程id，epoch等，如果是当前线程cas比较后，获取锁。自旋等待到安全点，膨胀成轻量级锁。
+* 当前栈帧分配锁指针，锁对象中的mark word cas 成该指针。
+* 重量级锁: try lock 自旋后，阻塞挂起
 
 https://www.zhihu.com/question/55075763/answer/142572386
-
-## jni
-malloc jni 出来的内存都不归虚拟机管
