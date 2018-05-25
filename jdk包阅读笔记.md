@@ -1,19 +1,6 @@
-## 锁算法
 
-### ReentraintLock
-------
-- state(内部参数): 用于表示锁是否被线程占用 state = 0 表示没有线程占用该锁。
-
-- sync 虚方法:尝试获得锁,sync方法又分为公平锁和非公平锁,他们内部的尝试抢夺锁的方式不一样。
-	1. Fair Sync:
-	
- 		tryAcquire:  state 为 0 的时候尝试获取，cas 获取了之后改变state,改变 owner_thread，
-	如果自己是owner thread 增加 state。 
- 
-	2.	NoneFairSync: 必须之前没有等待的线程,才可以争抢锁。其他和fairsync 的 tryAccquire一致。
-
-- Lock: 如果tryAccquire失败了,尝试add node 进 abs Queue。加进queue之前判断。检测之前的node。如果自己是头node，判断是否能获得锁。
-- unlock:尝试更改state,如果state 改成0，修改owner thread为null，并激活后一个node。该node被激活，尝试从queue中获得锁。
+### 锁算法:
+https://javadoop.com/2017/06/16/AbstractQueuedSynchronizer/
 
 -----
 
